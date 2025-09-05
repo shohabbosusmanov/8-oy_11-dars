@@ -1,0 +1,62 @@
+1. Primitive types: string, number, boolean, null, undefined, symbol, bigint - qiymat bo'yicha uzatiladi. Reference types: object, array, function - reference bo'yicha uzatiladi. Primitive’lar immutabledir, reference’lar esa mutable.
+
+2. Hoisting - deklaratsiyalar avtomatik ravishda yuqoriga ko'tarilishi. var - undefined holatida hoist bo'ladi, let va const - temporal dead zoneda qoladi. Function declarations to'liq hoist qilinadi, expressions esa yo'q.
+
+3. var function-scoped, let va const block-scoped. const qiymati o'zgartirilmaydi, let o'zgaruvchan. var redeclare qilinadi, let/const esa xatolik beradi.
+
+4. Closure - ichki funksiyaning tashqi funksiyadagi scope ga kirish huquqi va o'zgaruvchilarni eslab qolishi.
+
+5. this - kontekstga bog'liq. Globalda window, funksiyada undefined yoki window. Arrow function thisni o'z kontekstidan oladi.
+
+6. Arrow function thisga ega emas, lexical thisni oladi. Arrow function arguments obyektini ham olmaydi.
+
+7. Global, function, va block scope mavjud. var - function scope, let va const - block scope.
+
+8. mmediately Invoked Function Expression - darhol bajariluvchi function. Private scope yaratish uchun ishlatiladi.
+
+9. Declaration hoist qilinadi, expression esa yo'q. Declaration oldin chaqirilsa ham ishlaydi.
+
+10. Functionni argumentlarini bosqichma-bosqich qabul qiladigan funksiya. Misol: function sum(a) {
+  return function(b) {
+    return a + b;
+  }
+}
+sum(2)(3);
+
+11. Call stack sinxron kodni bajaradi, event loop esa navbatdagi asinxron vazifalarni boshqaradi. Microtask (Promise, mutation observer) va Macrotask (setTimeout, setInterval) queue mavjud.
+
+12. Promise - asinxron operatsiyani ifodalovchi obyekt. Holatlar: pending, fulfilled, rejected.
+
+13. async function Promise qaytaradi, await uni kutadi. Kodni sinxron ko'rinishda yozish imkonini beradi. Faqat async function ichida ishlaydi.
+
+14. Ichma-ich callback’lar tufayli kod o'qilmas holatga keladi. Uni promise chaining, async/await yoki abstraction bilan hal qilish mumkin.
+
+15. all() - hammasi bajarilsa, natijalarni arrayda qaytaradi. race() - eng birinchi bajargan Promise’ni natijasini beradi. allSettled() - natijalardan qat’i nazar, barcha promise’larni yakunini qaytaradi.
+
+16. Har bir object eng asosiy global object prototipini meros qilib oladi. Object.create() orqali yangi object yaratib prototype belgilash mumkin. __proto__ yoki Object.getPrototypeOf() orqali ko'rish mumkin.
+
+17. Object.create() - prototype belgilab object yaratadi. Object.assign() - object’larni birlashtiradi. Spread operator (...) object’ni copy qilish yoki merge qilish uchun ishlatiladi.
+
+18. class - syntactic sugar bo'lib, prototypal inheritance’ni soddalashtiradi. constructor, extends, super orqali classlar yaratiladi. Misol:
+class Person {
+  constructor(name) {
+    this.name = name;
+  }
+}
+
+19. Object: const {name, age} = person; Array: const [a, b] = arr;
+
+20. get va set keyword’lari bilan property’lar boshqariladi. Misol: class User {
+  get fullName() { return this._name; }
+  set fullName(val) { this._name = val; }
+}
+
+21. Bir marta hisoblangan natijani saqlab, qayta hisoblashning oldini olish. Performance optimization uchun foydalidir.
+
+22. Debounce - oxirgi hodisadan keyin kutadi. Throttle - har N ms’da bir marta ishga tushadi.
+
+23. WeakMap - faqat object’larni key sifatida saqlaydi, WeakSet esa faqat object’larni value sifatida qabul qiladi. Maxfiy ma’lumotlar yoki private data saqlash uchun ishlatiladi (memory leak oldini olishda foydali).
+
+24. Symbol - unique va immutable primitive data type (hatto bir xil nomda bo'lsa ham unique). U object property’larini collision bo'lmasdan aniqlash uchun ishlatiladi. Ko'pincha private yoki internal property sifatida qo'llaniladi.
+
+25. Proxy - object’ning harakatini intercept qilish (get, set, delete, va h.k.) imkonini beradi. Reflect - asl object operatsiyalarini (masalan, Reflect.get, Reflect.set) standart usulda bajarish uchun API beradi. Ular birgalikda custom behavior, validation, logging yoki reactive system (masalan Vue.js) yaratishda ishlatiladi.
